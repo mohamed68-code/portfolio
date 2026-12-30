@@ -113,12 +113,13 @@ html[dir=ltr] .bridge i{transform-origin:0 50%}
 /* project cards */
 #work{padding-bottom:var(--s9)}
 .cards li{position:relative;display:flex;flex-direction:column;margin-bottom:var(--s7);overflow:hidden;border:1px solid var(--rule);border-radius:var(--s3);background:var(--surface)}
-.media{display:flex;align-items:flex-end;min-height:12rem;padding:var(--s5);background:var(--violet);color:var(--white)}
-.media h3{font-size:clamp(2.2rem,9vw,7rem);font-weight:700;overflow-wrap:anywhere}
+.media{position:relative;display:flex;align-items:flex-end;min-height:12rem;padding:0;background:var(--violet);color:var(--white);overflow:hidden}
+.media img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.media h3{position:relative;z-index:1;width:100%;margin:0;padding:var(--s3) var(--s5);background:var(--violet);font-size:clamp(1.5rem,4vw,3.4rem);font-weight:700;overflow-wrap:anywhere}
 .info{padding:var(--s5)}
 .info p{max-width:40rem;margin-bottom:var(--s3)}
 .info a{display:inline-block;padding-block:var(--s2);font-weight:600}
-.shade{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+.shade{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:2}
 .stack .cards li{position:sticky;top:var(--s9);height:min(36rem,calc(100svh - var(--s10)))}
 .stack .media{flex:1;min-height:0}
 
@@ -320,7 +321,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
   <section id="work" class="wrap" aria-label="الشغل" data-en-aria-label="Work">
     <ol class="cards">
       <li>
-        <div class="media"><h3 dir="ltr">NOVA</h3></div>
+        <div class="media"><img class="shot" src="assets/work/nova.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:left 45%"><h3 dir="ltr">NOVA</h3></div>
         <div class="info">
           <p data-en="A headphone store with a working cart and scroll animation.">متجر سماعات، فيه سلة شغالة وحركة مع السكرول.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
@@ -329,7 +330,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
 
       </li>
       <li>
-        <div class="media"><h3 lang="ar" dir="rtl">رَشْف</h3></div>
+        <div class="media"><img class="shot" src="assets/work/rashf.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:right 45%"><h3 lang="ar" dir="rtl">رَشْف</h3></div>
         <div class="info">
           <p data-en="An Arabic RTL coffee roastery site whose colour changes as you scroll.">موقع محمصة قهوة عربي <span dir="ltr">RTL</span>، لون الصفحة بيتغيّر مع السكرول.</p>
           <p class="small"><span dir="ltr">HTML, CSS, GSAP</span></p>
@@ -337,7 +338,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 lang="ar" dir="rtl">قَطْرَة</h3></div>
+        <div class="media"><img class="shot" src="assets/work/qatra.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:right 45%"><h3 lang="ar" dir="rtl">قَطْرَة</h3></div>
         <div class="info">
           <p data-en="A V60 brewing page where the video is scrubbed by the scroll.">صفحة تحضير قهوة <span dir="ltr">V60</span>، الفيديو بيتقدّم مع السكرول.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
@@ -345,7 +346,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 lang="ar" dir="rtl">دُخَان</h3></div>
+        <div class="media"><img class="shot" src="assets/work/dukhan.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:right 45%"><h3 lang="ar" dir="rtl">دُخَان</h3></div>
         <div class="info">
           <p data-en="A 3D incense burner with animated smoke.">مبخرة ثلاثية الأبعاد بدخان متحرك.</p>
           <p class="small"><span dir="ltr">three.js, JS</span></p>
@@ -353,7 +354,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 lang="ar" dir="rtl">سَرَاب</h3></div>
+        <div class="media"><img class="shot" src="assets/work/sarab.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:right 45%"><h3 lang="ar" dir="rtl">سَرَاب</h3></div>
         <div class="info">
           <p data-en="A 3D desert scene built with a hand-written shader.">مشهد صحراء ثلاثي الأبعاد بشيدر مكتوب بالإيد.</p>
           <p class="small"><span dir="ltr">WebGL, GLSL</span></p>
@@ -362,7 +363,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
 
       </li>
       <li>
-        <div class="media"><h3 dir="ltr">CampusHub</h3></div>
+        <div class="media"><img class="shot" src="assets/work/campushub.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:left 45%"><h3 dir="ltr">CampusHub</h3></div>
         <div class="info">
           <p data-en="A seven-page student portal, Arabic and English, light and dark.">بوابة طالب من 7 صفحات، عربي وإنجليزي، وضع فاتح وغامق.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
@@ -370,7 +371,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 dir="ltr">IRONFIT</h3></div>
+        <div class="media"><img class="shot" src="assets/work/ironfit.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:left 45%"><h3 dir="ltr">IRONFIT</h3></div>
         <div class="info">
           <p data-en="A workout site with 27 exercises using YouTube videos.">موقع تمارين فيه 27 تمرين بفيديوهات يوتيوب.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
@@ -378,7 +379,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 dir="ltr">VELORA</h3></div>
+        <div class="media"><img class="shot" src="assets/work/velora.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:left 45%"><h3 dir="ltr">VELORA</h3></div>
         <div class="info">
           <p data-en="A ten-page store front end with a cart and an admin dashboard.">واجهة متجر من 10 صفحات فيها سلة ولوحة تحكم.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
@@ -386,7 +387,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
         </div>
       </li>
       <li>
-        <div class="media"><h3 dir="ltr">books-scraper</h3></div>
+        <div class="media"><img class="shot" src="assets/work/books-scraper.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:left 45%"><h3 dir="ltr">books-scraper</h3></div>
         <div class="info">
           <p data-en="A Python script that scrapes book data, cleans it and exports an Excel report.">سكربت بايثون يجمع بيانات كتب وينظّفها ويصدّر تقرير <span dir="ltr">Excel</span>.</p>
           <p class="small"><span dir="ltr">Python, pandas, BeautifulSoup</span></p>
@@ -395,7 +396,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
 
       </li>
       <li>
-        <div class="media"><h3 dir="ltr">fcit-website</h3></div>
+        <div class="media"><img class="shot" src="assets/work/fcit-website.webp" alt="" loading="lazy" decoding="async" width="1440" height="900" style="object-position:right 45%"><h3 dir="ltr">fcit-website</h3></div>
         <div class="info">
           <p data-en="A seven-page faculty website.">موقع كلية من 7 صفحات.</p>
           <p class="small"><span dir="ltr">HTML, CSS, JS</span></p>
