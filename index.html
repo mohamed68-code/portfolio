@@ -10,6 +10,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Mohamed Esam — Front-end developer">محمد عصام — مطوّر واجهات أمامية</title>
 <meta name="description" content="أبني مواقع سريعة ومتوافقة مع الموبايل للأعمال الصغيرة والمشاريع الشخصية." data-en-content="I build fast, responsive websites for small businesses and independent projects.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="محمد عصام">
+<meta property="og:title" content="محمد عصام — مطوّر واجهات أمامية" data-en-content="Mohamed Esam — Front-end developer">
+<meta property="og:description" content="أبني مواقع سريعة ومتوافقة مع الموبايل للأعمال الصغيرة والمشاريع الشخصية." data-en-content="I build fast, responsive websites for small businesses and independent projects.">
+<meta property="og:url" content="https://mohamed68-code.github.io/portfolio/">
+<meta property="og:image" content="https://mohamed68-code.github.io/portfolio/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohamed68-code.github.io/portfolio/">
 <link rel="preload" href="portrait-hero.webp" as="image">
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -67,10 +77,10 @@ nav button:hover{color:var(--link)}
 #pill{position:absolute;left:0;top:var(--s1);bottom:var(--s1);width:0;border-radius:var(--s10);background:var(--violet);opacity:0;transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s var(--ease)}
 
 /* hero */
-#hero{--eye:.17;--head:.38;--ph:min(70svh,130vw)}
+#hero{--eye:.17;--head:.38;--ph:min(70svh,130vw);--namegap:calc(var(--ph) * .64 * .34 + clamp(28px,7vw,140px))}
 .stage{position:relative;height:calc(var(--ph) + var(--s9))}
 #face{position:absolute;bottom:0;left:50%;height:var(--ph);width:auto;max-width:none;transform:translateX(-50%)}
-h1{position:absolute;inset-inline:0;top:calc(100% - var(--ph) * (1 - var(--eye)));transform:translateY(-50%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--ph) * .64 * var(--head));padding-inline:var(--s2);font-size:clamp(1.5rem,7.2vw,9rem);font-weight:700;white-space:nowrap}
+h1{position:absolute;inset-inline:0;top:calc(100% - var(--ph) * (1 - var(--eye)));transform:translateY(-50%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--namegap);align-items:center;padding-inline:var(--s2);font-size:var(--namefs,clamp(1.5rem,7.2vw,9rem));font-weight:700;white-space:nowrap;line-height:1}
 h1 span:first-child{justify-self:end}
 h1 span:last-child{justify-self:start}
 html[dir=rtl] h1 span:first-child,html[dir=ltr] h1 span:last-child{color:var(--violet)}
@@ -479,6 +489,22 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
     themeButton.textContent=root.lang==='ar'?(light?'غامق':'فاتح'):(light?'Dark':'Light');
   }
 
+  function fitName(){
+    var h1=document.querySelector('h1');
+    if(!h1)return;
+    h1.style.removeProperty('--namefs');
+    var cs=getComputedStyle(h1),
+        base=parseFloat(cs.fontSize),
+        pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),
+        gap=parseFloat(cs.columnGap||cs.gap)||0,
+        spans=Array.prototype.slice.call(h1.children),
+        widest=spans.reduce(function(m,el){return Math.max(m,el.getBoundingClientRect().width)},0),
+        half=(root.clientWidth-pad-gap)/2;
+    if(widest>half&&widest>0){
+      h1.style.setProperty('--namefs',Math.max(base*.55,base*half/widest).toFixed(2)+'px');
+    }
+  }
+
   function setLang(lang){
     root.lang=lang;
 
@@ -491,6 +517,7 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
     langButton.lang=lang==='ar'?'en':'ar';
     langButton.setAttribute('aria-label',lang==='ar'?'English':'العربية');
     themeLabel();
+    fitName();
     spy();
     if(window.ScrollTrigger)window.ScrollTrigger.refresh();
   }
@@ -510,7 +537,9 @@ footer{padding-block:var(--s8) var(--s6);border-top:1px solid var(--rule)}
   });
   addEventListener('scroll',spy,{passive:true});
   addEventListener('resize',spy);
+  addEventListener('resize',fitName);
   document.fonts.ready.then(spy);
+  document.fonts.ready.then(fitName);
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
